@@ -9,14 +9,17 @@ using Garethp.ModsOfMistriaInstallerLib.Operations;
 using Garethp.ModsOfMistriaInstallerLib.Seam;
 using Garethp.ModsOfMistriaInstallerLib.Store;
 using Garethp.ModsOfMistriaInstallerLib.Tools;
+using Garethp.ModsOfMistriaInstallerLib.Utils;
 
 var currentExe = Assembly.GetEntryAssembly();
 var currentVersionString =
     currentExe!.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version ?? "0.1.0";
 
+var displayVersion = InstallerVersion.Display() ?? currentVersionString;
+
 if (args.Contains("--version"))
 {
-    Console.WriteLine(currentVersionString);
+    Console.WriteLine(displayVersion);
     Environment.Exit(0);
 }
 
@@ -67,7 +70,8 @@ if (args.Contains("--lint"))
 
 Logger.LogAdded += (_, e) => Console.WriteLine(e.Message);
 
-Logger.Log(Resources.CLIRunningBuild, currentVersionString);
+Logger.Log(Resources.CLIRunningBuild, displayVersion);
+Logger.Log("MODIFIED BUILD, not the official Mods of Mistria Installer. Changes: archive root prefix detection for game 1.0.9 (2026-12-15). See NOTICE-MODIFIED.md.");
 
 if (Environment.Is64BitOperatingSystem && !Environment.Is64BitProcess)
 {

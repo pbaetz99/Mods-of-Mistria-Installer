@@ -13,4 +13,15 @@ public static class InstallerVersion
             ?.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version;
         return string.IsNullOrWhiteSpace(version) ? null : version;
     }
+
+    // What users see (--version, banner, the in-game stamp): the informational
+    // version, e.g. "0.18.0-mt.1" for this modified build. Version comparisons
+    // (a mod's minInstallerVersion) keep using Current(), which stays numeric.
+    public static string? Display()
+    {
+        var info = Assembly.GetEntryAssembly()
+            ?.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
+        info = info?.Split('+')[0];
+        return string.IsNullOrWhiteSpace(info) ? Current() : info;
+    }
 }

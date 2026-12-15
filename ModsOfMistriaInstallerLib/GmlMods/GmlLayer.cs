@@ -82,7 +82,7 @@ public static class GmlLayer
         plan.Added[SeamStager.HookCatalogRel] = Encoding.UTF8.GetBytes(stage.HookCatalogGml);
 
         // 3a. The install stamp, when the running installer knows its release.
-        var installerVersion = options.InstallerVersion ?? Utils.InstallerVersion.Current();
+        var installerVersion = options.InstallerVersion ?? Utils.InstallerVersion.Display();
         if (installerVersion is not null)
             plan.Added[SeamStager.InstallStampRel] =
                 Encoding.UTF8.GetBytes(InstallStampRenderer.Render(installerVersion));
